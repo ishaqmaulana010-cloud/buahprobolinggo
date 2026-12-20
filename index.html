@@ -694,6 +694,137 @@ body{position:fixed;inset:0;width:100%}
   .step-btn{width:26px;height:26px}
 }
 
+/* ---------- ukuran fluid untuk semua merek HP ----------
+   Semua ukuran kunci mengikuti lebar layar (clamp + vw), dan
+   susunan yang rawan kelebihan dibuat grid kolom sama lebar
+   dengan minmax(0,1fr): secara struktur tidak bisa keluar layar
+   di lebar berapa pun, dari HP 320px sampai 430px+. */
+@media(max-width:560px){
+  .wrap{padding:0 clamp(10px,3.4vw,16px)}
+  /* header: logo + nama + tombol WhatsApp selalu muat sebaris */
+  .header-in{gap:clamp(6px,2vw,10px)}
+  .brand{gap:clamp(5px,1.8vw,7px);flex:1 1 auto}
+  .brand-mark{width:clamp(26px,8.6vw,33px);height:clamp(26px,8.6vw,33px)}
+  .brand-name{font-size:clamp(12px,3.85vw,15px)}
+  .wa-btn{font-size:clamp(10.5px,3.15vw,12.5px);padding:8px clamp(9px,3vw,13px);gap:5px;min-height:38px}
+  .wa-btn svg{width:clamp(13px,4vw,16px);height:auto;flex:none}
+  /* buah + cincin teks */
+  .poster-orbit{width:min(94vw,62svh)}
+  /* panah kiri/kanan */
+  .pager-btn{width:clamp(40px,12vw,46px);height:clamp(40px,12vw,46px)}
+  .pager-prev{left:clamp(8px,3vw,16px)}
+  .pager-next{right:clamp(8px,3vw,16px)}
+  /* indikator nama buah */
+  .pager-names{max-width:calc(100% - 12px);padding:4px;gap:1px}
+  .pager-names button{font-size:clamp(11px,3.3vw,12.5px);padding:8px clamp(7px,2.8vw,11px);min-height:40px}
+  /* dua tombol bawah: grid 2 kolom sama lebar, tidak bisa overflow */
+  .actions{
+    width:min(430px,calc(100% - 16px));max-width:calc(100% - 16px);
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:clamp(6px,2vw,8px);
+  }
+  .actions .manfaat-btn{
+    width:100%;min-width:0;justify-content:center;
+    font-size:clamp(10px,3.2vw,12.5px);
+    padding:10px clamp(6px,2vw,13px);gap:clamp(4px,1.4vw,6px);
+  }
+  .actions .manfaat-btn>span{min-width:0;white-space:nowrap}
+  .actions .manfaat-btn>svg:first-child{width:clamp(13px,4vw,16px);height:auto}
+  .actions .btn-chev{width:clamp(10px,3.2vw,13px);height:auto}
+  /* panel glass: padding samping ramping di HP sempit */
+  .sheet{
+    width:calc(100% - clamp(16px,5vw,24px));max-width:calc(100% - 16px);
+    padding:10px clamp(14px,4.5vw,20px) 20px;
+    border-radius:clamp(22px,7vw,26px);overflow:hidden;
+  }
+  .sheet-body{overflow-x:hidden;max-width:100%}
+  .sheet-title{font-size:clamp(23px,7.2vw,28px)}
+  .sheet-close{top:12px;right:12px;width:30px;height:30px}
+  .sheet-benefits li{font-size:clamp(13.5px,4.1vw,15px);padding:10px 2px;gap:clamp(9px,3vw,12px)}
+  .sheet-check{width:clamp(23px,7vw,25px);height:clamp(23px,7vw,25px)}
+  .sheet-hint{font-size:clamp(10.5px,3.2vw,11.5px)}
+  /* chip vitamin: grid 2 kolom sama lebar — 4 chip jadi 2x2 rapi,
+     5 chip (Alpukat) jadi 2+2+1, chip terakhir di tengah selebar
+     satu kolom. Kolom minmax(0,1fr) + chip width:100% membuat
+     chip mustahil keluar dari panel di lebar berapa pun. */
+  .sheet-chips{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:clamp(6px,2vw,8px);width:100%;max-width:100%;
+    justify-content:stretch;
+  }
+  .sheet-chips li{display:flex;min-width:0;max-width:100%}
+  .sheet-chips.many li:last-child{grid-column:1/-1;justify-content:center}
+  .sheet-chips.many li:last-child .sheet-chip-btn{width:calc(50% - clamp(3px,1vw,4px))}
+  .sheet-chip-btn{
+    width:100%;min-width:0;max-width:100%;box-sizing:border-box;
+    justify-content:center;text-align:center;
+    font-size:clamp(11px,3.6vw,13px);
+    padding:7px clamp(6px,2vw,10px);gap:5px;min-height:36px;
+  }
+  .sheet-chip-btn span{min-width:0;white-space:nowrap}
+  .sheet-chips svg{width:clamp(11px,3.4vw,13px);height:auto}
+  .sheet-note{padding:11px clamp(10px,3.5vw,14px) 12px}
+  .sheet-note-title{font-size:clamp(11.5px,3.6vw,12.5px)}
+  .sheet-note-text{font-size:clamp(12px,3.8vw,13px);overflow-wrap:break-word}
+  .sheet-cocok{font-size:clamp(12.5px,3.9vw,13.5px);flex-wrap:wrap;gap:7px}
+  /* panel Harga & Pesan: baris varietas + stepper */
+  .sheet-varietas .sheet-title{font-size:clamp(22px,6.8vw,26px)}
+  .sheet-subtitle{font-size:clamp(11.5px,3.5vw,12.5px)}
+  .var-row{gap:clamp(7px,2.4vw,10px);padding:7px 0}
+  .var-thumb{width:clamp(36px,11.5vw,44px);height:clamp(36px,11.5vw,44px)}
+  .var-name{font-size:clamp(13px,4.1vw,14.5px);overflow-wrap:break-word}
+  .var-price{font-size:clamp(12.5px,4vw,14px)}
+  .var-price small{font-size:clamp(10.5px,3.2vw,11.5px)}
+  .var-meta{font-size:clamp(10px,3.2vw,11px)}
+  .stepper{padding:3px;gap:1px}
+  .step-btn{width:clamp(26px,8.4vw,30px);height:clamp(26px,8.4vw,30px);font-size:16px}
+  .step-qty{min-width:clamp(20px,6.5vw,24px);font-size:clamp(13px,4vw,14px)}
+  /* bar keranjang: total + Checkout WhatsApp */
+  .cart-bar{
+    width:calc(100% - clamp(16px,5vw,24px));max-width:calc(100% - 16px);
+    gap:clamp(7px,2.4vw,10px);padding:9px 9px 9px clamp(10px,3vw,12px);
+  }
+  .cart-bag{width:clamp(32px,10vw,38px);height:clamp(32px,10vw,38px)}
+  .cart-bag svg{width:17px;height:17px}
+  .cart-total{font-size:clamp(13.5px,4.4vw,15.5px)}
+  .cart-sub{font-size:clamp(9.5px,3vw,10.5px);white-space:normal;overflow-wrap:break-word}
+  .checkout-btn{font-size:clamp(12px,3.8vw,13.5px);padding:8px clamp(11px,3.6vw,15px);gap:6px;min-height:46px}
+  .checkout-btn svg{width:clamp(15px,4.6vw,18px);height:auto;flex:none}
+}
+/* HP paling sempit: chevron tombol bawah disembunyikan demi ruang teks */
+@media(max-width:360px){
+  .actions .btn-chev{display:none}
+  .brand-name{letter-spacing:-.03em}
+}
+/* HP pendek: panel dipadatkan supaya tetap muat satu layar */
+@media(max-width:560px) and (max-height:700px){
+  .poster-stage{padding:60px 0 76px}
+  .sheet{padding-top:8px;padding-bottom:16px}
+  .sheet-title{font-size:clamp(21px,6.4vw,24px)}
+  .sheet-varietas .sheet-title{font-size:clamp(20px,6.2vw,23px)}
+  .sheet-benefits li{padding:8px 2px}
+  .sheet-chip-btn{min-height:34px}
+  .sheet-note{margin-top:10px}
+  .sheet-cocok{margin-top:12px}
+  .var-row{padding:5px 0}
+  .var-thumb{width:clamp(34px,10.5vw,40px);height:clamp(34px,10.5vw,40px)}
+}
+@media(max-width:560px) and (max-height:600px){
+  .sheet-title{font-size:clamp(20px,6vw,22px)}
+  .sheet-varietas .sheet-title{font-size:clamp(19px,5.8vw,21px)}
+  .sheet-ornament svg{height:15px;width:auto}
+  .sheet-divider{margin:7px auto 2px}
+  .sheet-benefits li{padding:6px 2px}
+  .sheet-hint{margin-top:9px}
+  .sheet-chips{margin-top:7px}
+  .sheet-chip-btn{min-height:32px;padding-top:6px;padding-bottom:6px}
+  .sheet-note{margin-top:9px;padding-top:9px;padding-bottom:10px}
+  .sheet-cocok{margin-top:10px}
+  .var-row{padding:4px 0}
+  .var-thumb{width:clamp(32px,10vw,36px);height:clamp(32px,10vw,36px)}
+  .step-btn{width:26px;height:26px}
+}
+
 </style>
 </head>
 <body>
