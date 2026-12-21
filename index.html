@@ -1308,7 +1308,16 @@ function updateSheet(){
 }
 var varietasBtn = document.getElementById("varietasBtn");
 var varietasEl = document.getElementById("varietasSheet");
-function setPanel(which){
+/* Tombol Kembali HP/browser saat panel terbuka harus menutup panel saja,
+   bukan keluar dari web. Caranya: membuka panel menambah SATU entri
+   history (URL tidak berubah), tombol back memicu popstate yang menutup
+   panel. Menutup panel lewat ×/tap luar/geser/Escape membersihkan entri
+   itu dengan history.back() terprogram, jadi back berikutnya normal.
+   Pindah Manfaat <-> Harga memakai replaceState, tidak menumpuk entri. */
+var panelHistoryPushed = false; /* entri history saat ini adalah entri panel kita */
+var ignoreNextPopstate = false; /* popstate dari history.back() terprogram saat tutup via UI */
+function setPanel(which, fromHistory){
+  var wasOpen = !!openPanel;
   openPanel = which;
   posterEl.classList.toggle("panel-open", !!which);
   posterEl.classList.toggle("manfaat-open", which === "manfaat");
@@ -1317,17 +1326,69 @@ function setPanel(which){
   varietasEl.setAttribute("aria-hidden", which === "varietas" ? "false" : "true");
   manfaatBtn.setAttribute("aria-expanded", which === "manfaat" ? "true" : "false");
   varietasBtn.setAttribute("aria-expanded", which === "varietas" ? "true" : "false");
+  if (fromHistory){
+    /* perpindahan history sudah terjadi (back/forward): jangan push/back lagi */
+    panelHistoryPushed = !!which;
+    return;
+  }
+  if (which){
+    if (wasOpen && panelHistoryPushed){
+      /* pindah panel langsung: tetap satu entri, cukup ganti penandanya */
+      try { history.replaceState({ lapakPanel: which }, ""); } catch (err) {}
+    } else {
+      try {
+        history.pushState({ lapakPanel: which }, "");
+        panelHistoryPushed = true;
+      } catch (err) { panelHistoryPushed = false; }
+    }
+  } else if (wasOpen && panelHistoryPushed){
+    /* tutup lewat UI: buang entri panel agar back berikutnya berperilaku normal */
+    panelHistoryPushed = false;
+    ignoreNextPopstate = true;
+    try { history.back(); } catch (err) { ignoreNextPopstate = false; }
+  }
 }
 function openSheet(){ updateSheet(); setPanel("manfaat"); }
 function openVarietas(){ updateVarietas(); setPanel("varietas"); }
-function closePanels(){
-  if (!openPanel) return;
+function resetSheetTransforms(){
   [sheetEl, varietasEl].forEach(function(el){
     el.style.transform = "";
     el.classList.remove("dragging-sheet");
   });
+}
+function closePanels(){
+  if (!openPanel) return;
+  resetSheetTransforms();
   setPanel(null);
 }
+window.addEventListener("popstate", function(e){
+  if (ignoreNextPopstate){
+    /* ini hasil history.back() terprogram saat panel ditutup lewat UI;
+       panel sudah tertutup, tidak ada yang perlu dilakukan. Kalau panel
+       keburu dibuka lagi sebelum popstate ini tiba, samakan penanda
+       entri saat ini dengan panel yang sedang terbuka. */
+    ignoreNextPopstate = false;
+    if (openPanel){
+      panelHistoryPushed = true;
+      try { history.replaceState({ lapakPanel: openPanel }, ""); } catch (err) {}
+    }
+    return;
+  }
+  var state = e.state;
+  if (state && (state.lapakPanel === "manfaat" || state.lapakPanel === "varietas")){
+    /* forward (atau back) masuk lagi ke entri panel: buka panelnya tanpa push baru */
+    if (state.lapakPanel === "manfaat") updateSheet(); else updateVarietas();
+    resetSheetTransforms();
+    setPanel(state.lapakPanel, true);
+  } else if (openPanel){
+    /* tombol Kembali saat panel terbuka: tutup panel saja, tetap di halaman ini */
+    var wasPanel = openPanel;
+    resetSheetTransforms();
+    setPanel(null, true);
+    (wasPanel === "manfaat" ? manfaatBtn : varietasBtn).focus();
+  }
+  /* tidak ada panel terbuka: biarkan browser berperilaku normal */
+});
 manfaatBtn.addEventListener("click", openSheet);
 varietasBtn.addEventListener("click", openVarietas);
 /* tap chip nutrisi: chip aktif berpindah, keterangan berganti */
