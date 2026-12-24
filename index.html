@@ -6,11 +6,11 @@
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>Buah Probolinggo</title>
-<meta name="description" content="Buah Probolinggo — durian, manggis, alpukat, dan asem segar. Lihat manfaat, harga, lalu pesan langsung lewat WhatsApp." />
+<meta name="description" content="Buah Probolinggo — durian, manggis, alpukat, dan asem. Lihat manfaat, harga, lalu pesan langsung lewat WhatsApp." />
 <link rel="canonical" href="https://ishaqmaulana010-cloud.github.io/buahprobolinggo/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Buah Probolinggo" />
-<meta property="og:title" content="Buah Probolinggo — Durian, Manggis, Alpukat, Asem" />
+<meta property="og:title" content="Buah Probolinggo" />
 <meta property="og:description" content="Durian, manggis, alpukat, dan asem segar di Probolinggo. Lihat harga & pesan lewat WhatsApp." />
 <meta property="og:url" content="https://ishaqmaulana010-cloud.github.io/buahprobolinggo/" />
 <meta property="og:image" content="https://ishaqmaulana010-cloud.github.io/buahprobolinggo/og-image.jpg" />
@@ -967,6 +967,183 @@ body{position:fixed;inset:0;width:100%}
   .loc-spinner{animation-duration:1.6s}
 }
 
+@media(max-width:640px){
+  .wa-long{display:none}
+  .brand-name{font-size:clamp(13px,4vw,15px)}
+  .wa-btn{padding:9px 12px}
+}
+
+/* ---------- nama + foto varietas bisa diklik: foto besar ---------- */
+.var-thumb-btn{
+  position:relative;padding:0;cursor:zoom-in;
+  transition:transform .16s ease,box-shadow .2s ease;
+}
+.var-thumb-btn:hover{transform:scale(1.06)}
+.var-thumb-btn:active{transform:scale(.94)}
+.var-thumb-btn img{pointer-events:none}
+.var-zoom-badge{
+  position:absolute;right:1px;bottom:1px;z-index:1;
+  width:17px;height:17px;border-radius:50%;
+  display:grid;place-items:center;color:#2b1a04;pointer-events:none;
+  background:linear-gradient(148deg,#fff3cf 0%,var(--sheet-accent) 55%,var(--sheet-accent2) 100%);
+  box-shadow:0 3px 9px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.8);
+}
+.var-name-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  margin:0;padding:1px 0;border:0;background:transparent;text-align:left;
+  font:inherit;color:inherit;cursor:pointer;
+  transition:color .2s ease,transform .14s ease;
+}
+.var-name-btn:hover{color:var(--sheet-accent)}
+.var-name-btn:active{transform:scale(.97)}
+.var-name-btn svg{flex:none;opacity:.55;color:var(--sheet-accent)}
+.var-row.habiss .var-name-btn{color:var(--sheet-dim)}
+
+/* ---------- tampilan foto besar ---------- */
+.photo-overlay{
+  position:absolute;inset:0;
+  display:grid;place-items:center;
+  padding:14px 12px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:rgba(22,13,2,.56);
+  -webkit-backdrop-filter:blur(8px) saturate(1.2);backdrop-filter:blur(8px) saturate(1.2);
+  opacity:0;visibility:hidden;touch-action:auto;cursor:auto;
+  transition:opacity .35s ease,visibility 0s linear .35s;
+  z-index:70;
+}
+.photo-overlay.open{opacity:1;visibility:visible;transition:opacity .35s ease,visibility 0s}
+
+.photo-card{
+  position:relative;width:min(640px,100%);
+  max-height:calc(100dvh - 26px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;
+  color:var(--sheet-ink);
+  background:
+    radial-gradient(125% 46% at 50% -4%,var(--glass-sheen) 0%,rgba(255,255,255,0) 58%),
+    linear-gradient(168deg,var(--glass-top) 0%,var(--glass-mid) 46%,var(--glass-bot) 100%),
+    #241a03;
+  border:1px solid var(--glass-border);border-radius:28px;
+  box-shadow:0 30px 70px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.28) inset,0 0 42px var(--glass-glow);
+  padding:16px 16px 18px;
+  transform:translateY(24px) scale(.97);
+  transition:transform .48s cubic-bezier(.16,1,.3,1);
+}
+.photo-card::-webkit-scrollbar{display:none}
+.photo-overlay.open .photo-card{transform:none}
+.photo-stage{
+  position:relative;display:grid;place-items:center;
+  height:min(56dvh,540px);min-height:260px;
+  border-radius:20px;overflow:hidden;
+  background:radial-gradient(90% 90% at 50% 42%,rgba(255,255,255,.20) 0%,rgba(255,255,255,.05) 62%,rgba(0,0,0,.14) 100%);
+  border:1px solid var(--glass-line);
+  touch-action:pan-y;
+}
+.photo-img{
+  display:block;max-width:100%;max-height:100%;
+  width:auto;height:auto;object-fit:contain;
+  -webkit-user-drag:none;user-select:none;
+}
+.photo-img.swap{animation:photo-swap .38s var(--ease)}
+@keyframes photo-swap{from{opacity:0;transform:scale(.965)}to{opacity:1;transform:scale(1)}}
+.photo-count{
+  position:absolute;top:12px;left:12px;z-index:2;
+  padding:5px 11px;border-radius:999px;
+  background:rgba(24,14,2,.55);color:#fff8ec;
+  border:1px solid rgba(255,255,255,.28);
+  font-size:12px;font-weight:700;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.photo-nav{
+  position:absolute;top:50%;z-index:2;transform:translateY(-50%);
+  width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
+  display:grid;place-items:center;
+  background:rgba(24,14,2,.5);color:#fff8ec;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:0 10px 24px rgba(0,0,0,.32);
+  transition:transform .16s ease,background .2s ease;
+}
+.photo-nav:hover{background:rgba(24,14,2,.72)}
+.photo-nav:active{transform:translateY(-50%) scale(.92)}
+.photo-prev{left:12px}
+.photo-next{right:12px}
+.photo-close{top:12px;right:12px;z-index:3;background:rgba(24,14,2,.5)}
+.photo-thumbs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:13px}
+.photo-thumb{
+  width:56px;height:56px;padding:0;overflow:hidden;border-radius:14px;
+  border:1.5px solid var(--glass-line);background:rgba(255,255,255,.12);
+  cursor:pointer;opacity:.72;
+  transition:opacity .2s ease,transform .14s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.photo-thumb:hover{opacity:1;transform:scale(1.05)}
+.photo-thumb.active{opacity:1;border-color:var(--sheet-accent);box-shadow:0 0 0 1px var(--sheet-accent),0 8px 18px rgba(0,0,0,.3)}
+.photo-thumb img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.photo-info{margin-top:15px;text-align:center}
+.photo-name{
+  margin:0;font-family:var(--serif);font-style:italic;font-weight:600;
+  font-size:30px;line-height:1.15;color:var(--sheet-title);
+  text-shadow:0 2px 22px var(--glass-glow);
+}
+.photo-meta{margin:7px 0 0;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px 10px;font-size:14px;color:var(--sheet-dim)}
+.photo-price{font-size:17px;font-weight:800;color:var(--sheet-accent)}
+.photo-price small{font-size:12.5px;font-weight:600;color:var(--sheet-dim)}
+.photo-actions{display:flex;gap:10px;margin-top:17px;flex-wrap:wrap}
+.photo-add-btn{
+  flex:1;min-width:190px;min-height:52px;border:0;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  color:#2b1a04;font-size:15px;font-weight:800;padding:11px 18px;
+  background:linear-gradient(148deg,#fff3cf 0%,var(--sheet-accent) 52%,var(--sheet-accent2) 100%);
+  box-shadow:0 12px 30px var(--glass-glow),inset 0 1px 2px rgba(255,255,255,.85),inset 0 -2px 6px rgba(0,0,0,.16);
+  transition:transform .15s ease,opacity .2s ease;
+}
+.photo-add-btn:hover{transform:translateY(-1px)}
+.photo-add-btn:active{transform:scale(.97)}
+.photo-add-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.photo-done-btn{
+  min-height:52px;padding:11px 20px;border-radius:999px;
+  border:1px solid var(--glass-border);background:rgba(255,255,255,.08);
+  color:var(--sheet-ink);font-size:14px;font-weight:700;
+  transition:background .2s ease,transform .14s ease;
+}
+.photo-done-btn:hover{background:rgba(255,255,255,.16)}
+.photo-done-btn:active{transform:scale(.96)}
+@media(max-width:640px){
+  .photo-overlay{padding:8px 8px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .photo-card{border-radius:24px;padding:12px 12px 15px;max-height:calc(100dvh - 16px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .photo-stage{height:min(52dvh,480px);min-height:240px;border-radius:17px}
+  .photo-nav{width:42px;height:42px}
+  .photo-prev{left:9px}
+  .photo-next{right:9px}
+  .photo-thumb{width:50px;height:50px;border-radius:12px}
+  .photo-name{font-size:26px}
+  .photo-add-btn{min-width:160px;min-height:50px;font-size:14px}
+  .photo-done-btn{min-height:50px;padding:10px 17px}
+}
+@media(prefers-reduced-motion:reduce){
+  .photo-card{transition:none}
+  .photo-img.swap{animation:none}
+}
+
+/* ---------- katalog dinamis (Supabase): jenis buah baru & foto unggahan ---------- */
+[hidden]{display:none!important}
+.poster-fruit{max-height:min(64svh,660px);object-fit:contain}
+.poster-fruit.is-photo{
+  width:min(68vw,56svh,560px);border-radius:30px;
+  box-shadow:0 30px 70px rgba(0,0,0,.35);
+}
+.var-thumb-photo img{transform:none!important}
+.pager-names{flex-wrap:nowrap;justify-content:center;width:max-content;max-width:min(94vw,720px)}
+.pager-names button{flex:none}
+.poster.names-many .pager-names{flex-wrap:wrap;border-radius:26px}
+.poster.names-many .actions{bottom:calc(144px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.poster.names-many.has-cart .actions{bottom:calc(220px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(max-width:700px){
+  .poster-fruit{max-height:52svh}
+  .poster-fruit.is-photo{width:min(72vw,46svh);border-radius:24px}
+  .poster.names-many .actions{bottom:calc(130px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .poster.names-many.has-cart .actions{bottom:calc(202px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .poster.names-many .pager-btn{bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .poster.names-many.has-cart .pager-btn{bottom:calc(268px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+
 </style>
 </head>
 <body>
@@ -993,7 +1170,7 @@ body{position:fixed;inset:0;width:100%}
     </div>
     <a class="wa-btn" id="waBtn" href="https://wa.me/6282284382992?text=Assalamualaikum%2C%20saya%20mau%20pesan%20durian." target="_blank" rel="noopener" aria-label="Pesan durian via WhatsApp">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.4-.12-.56.13-.17.25-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.37-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.28Z"/></svg>
-      <span>Pesan via WhatsApp</span>
+      <span><span class="wa-long">Pesan via </span>WhatsApp</span>
     </a>
   </div>
 </header>
@@ -1162,7 +1339,7 @@ body{position:fixed;inset:0;width:100%}
       </div>
       <div class="sheet-body" id="sheetBody">
         <ul class="sheet-benefits" id="sheetBenefits"></ul>
-        <p class="sheet-hint">Tap vitaminnya untuk tahu gunanya</p>
+        <p class="sheet-hint" id="sheetHint">Tap vitaminnya untuk tahu gunanya</p>
         <ul class="sheet-chips" id="sheetChips" aria-label="Kandungan vitamin dan nutrisi, tap untuk penjelasan"></ul>
         <div class="sheet-note" id="sheetNote">
           <div class="sheet-note-inner" id="sheetNoteInner" aria-live="polite">
@@ -1190,7 +1367,7 @@ body{position:fixed;inset:0;width:100%}
         </div>
         <h2 class="sheet-title" id="varietasTitle">Pilih Durian</h2>
         <div class="sheet-divider" aria-hidden="true"><i></i></div>
-        <p class="sheet-subtitle">Harga per kilogram</p>
+        <p class="sheet-subtitle">Harga per kilogram &middot; tap nama atau foto untuk lihat foto besar</p>
       </div>
       <div class="sheet-body" id="varietasBody">
         <ul class="var-list" id="varList"></ul>
@@ -1243,11 +1420,66 @@ body{position:fixed;inset:0;width:100%}
       </div>
     </div>
 
+    <div class="photo-overlay" id="photoOverlay" aria-hidden="true">
+      <div class="photo-card" role="dialog" aria-modal="true" aria-labelledby="photoName">
+        <button class="sheet-close photo-close" id="photoClose" type="button" aria-label="Tutup foto besar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+        <div class="photo-stage" id="photoStage">
+          <span class="photo-count" id="photoCount" aria-live="polite">1 / 1</span>
+          <img class="photo-img" id="photoImg" alt="" draggable="false" />
+          <button class="photo-nav photo-prev" id="photoPrev" type="button" aria-label="Foto sebelumnya">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+          </button>
+          <button class="photo-nav photo-next" id="photoNext" type="button" aria-label="Foto berikutnya">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="photo-thumbs" id="photoThumbs" aria-label="Pilih foto"></div>
+        <div class="photo-info">
+          <h2 class="photo-name" id="photoName"></h2>
+          <p class="photo-meta" id="photoMeta"></p>
+        </div>
+        <div class="photo-actions">
+          <button class="photo-add-btn" id="photoAdd" type="button"></button>
+          <button class="photo-done-btn" id="photoDone" type="button">Selesai</button>
+        </div>
+      </div>
+    </div>
+
   </section>
 
 </main>
 
 <script>
+/* ============================================================
+   SAMBUNGAN DASHBOARD -> WEB PENJUALAN (Supabase)
+   Dashboard penjual terpisah menyimpan katalog di Supabase;
+   web ini hanya MEMBACA (anon key publik + RLS read-only).
+   Isi url + anonKey di bawah setelah project Supabase dibuat.
+   Selama kosong / gagal / timeout, web memakai katalog bawaan
+   11 produk di bawah supaya halaman tidak pernah kosong.
+
+   Struktur data yang diharapkan (PostgREST REST):
+   Tabel products:
+     id uuid PK, name text (nama macam, mis. "Montong" atau
+       "Durian Montong"), fruit_type text (jenis, mis. "Durian",
+       "Mangga"), fruit_slug text (mis. "durian", "mangga"),
+     price integer (harga jual per kg), compare_at_price integer
+       NULL (harga coret), stock_kg integer, is_active boolean,
+     sort_order integer, created_at timestamptz.
+     Kolom opsional per jenis (boleh diisi di baris mana pun
+     dari jenis itu): type_image_url text (foto halaman jenis),
+     type_color text (hex tema, mis. "#e67e22"),
+     benefits text[] / nutrients text[] / cocok text
+     (panel Manfaat; kosong = panel generik aman).
+   Tabel product_photos:
+     id uuid PK, product_id uuid FK -> products.id,
+     image_url text (URL publik foto), sort_order integer,
+     is_main boolean, created_at timestamptz.
+   ============================================================ */
+window.BUAH_SUPABASE = { url: "", anonKey: "" };
+
 /* ---------- pager halaman buah + tombol WhatsApp ---------- */
 var WA_NUMBER = "6282284382992";
 var headerEl = document.getElementById("siteHeader");
@@ -1256,9 +1488,111 @@ var trackEl = document.getElementById("pagerTrack");
 var waBtn = document.getElementById("waBtn");
 var nameBtns = Array.prototype.slice.call(document.querySelectorAll("#pagerNames button"));
 var FRUIT_THEMES = ["durian","manggis","alpukat","asem"];
-var pageIndex = 0;          /* 0 Durian, 1 Manggis, 2 Alpukat, 3 Asem */
+var pageIndex = 0;          /* indeks jenis buah aktif di FRUIT_THEMES */
 var trackPos = 1;           /* posisi di track (ada clone di kedua ujung untuk loop) */
 var animating = false;
+
+/* Tema warna per jenis buah. Empat jenis bawaan nilainya persis
+   seperti CSS di atas; jenis baru dari dashboard dibuatkan tema
+   otomatis dari warna khas buahnya (atau type_color bila diisi),
+   lalu diterapkan sebagai CSS variable supaya urutan halaman
+   berapa pun tetap benar warnanya. */
+var KNOWN_PALETTES = {
+  durian: { body:"#f5c518", ring:"#241a03", shadow:"rgba(90,58,0,.5)",
+    pageBg:"radial-gradient(125% 95% at 50% 40%,#ffd94d 0%,#f5c518 46%,#eaa90b 100%)",
+    header:{"--hdr-ink":"#3d2503","--hdr-btn-bg":"#241a03","--hdr-btn-fg":"#ffffff"},
+    poster:{"--ctl-bg":"#241a03","--ctl-fg":"#ffd94d","--ctl-soft":"rgba(36,26,3,.14)","--ctl-ink":"#241a03",
+      "--glass-top":"rgba(128,74,17,.54)","--glass-mid":"rgba(72,39,8,.64)","--glass-bot":"rgba(35,18,2,.82)",
+      "--glass-sheen":"rgba(255,222,150,.30)","--glass-border":"rgba(255,208,116,.60)","--glass-glow":"rgba(255,182,64,.38)",
+      "--glass-line":"rgba(255,226,170,.24)","--sheet-accent":"#f7c948","--sheet-accent2":"#dd9410",
+      "--sheet-title":"#fff3d6","--sheet-ink":"#fff8ec","--sheet-dim":"rgba(255,240,214,.74)",
+      "--pill-bg":"rgba(255,248,222,.88)","--pill-ink":"#3d2503","--pill-icon":"#2e7d32",
+      "--cart-bg":"linear-gradient(160deg,rgba(58,38,8,.90),rgba(28,18,3,.94))"} },
+  manggis: { body:"#5e2168", ring:"#ffeedd", shadow:"rgba(20,2,28,.55)",
+    pageBg:"radial-gradient(125% 95% at 50% 40%,#93399f 0%,#5e2168 48%,#3a0f44 100%)",
+    header:{"--hdr-ink":"#fff6ec","--hdr-btn-bg":"#fff6ec","--hdr-btn-fg":"#43154d"},
+    poster:{"--ctl-bg":"#fff6ec","--ctl-fg":"#5e2168","--ctl-soft":"rgba(255,246,236,.18)","--ctl-ink":"#fff6ec",
+      "--glass-top":"rgba(140,62,160,.52)","--glass-mid":"rgba(82,28,102,.62)","--glass-bot":"rgba(38,11,50,.80)",
+      "--glass-sheen":"rgba(240,200,255,.26)","--glass-border":"rgba(226,170,242,.55)","--glass-glow":"rgba(196,116,236,.36)",
+      "--glass-line":"rgba(238,205,255,.24)","--sheet-accent":"#ecbdf8","--sheet-accent2":"#b96fd6",
+      "--sheet-title":"#fdf0ff","--sheet-ink":"#fdf4ff","--sheet-dim":"rgba(248,228,255,.74)",
+      "--pill-bg":"rgba(255,246,236,.92)","--pill-ink":"#43154d","--pill-icon":"#7a2b8f",
+      "--cart-bg":"linear-gradient(160deg,rgba(66,22,82,.90),rgba(34,10,46,.94))"} },
+  alpukat: { body:"#2e7d32", ring:"#f2fbe9", shadow:"rgba(4,32,10,.55)",
+    pageBg:"radial-gradient(125% 95% at 50% 40%,#6fbb57 0%,#2e7d32 48%,#174a21 100%)",
+    header:{"--hdr-ink":"#f4fbef","--hdr-btn-bg":"#f4fbef","--hdr-btn-fg":"#174a21"},
+    poster:{"--ctl-bg":"#f4fbef","--ctl-fg":"#1e5c2a","--ctl-soft":"rgba(244,251,239,.18)","--ctl-ink":"#f4fbef",
+      "--glass-top":"rgba(72,144,58,.52)","--glass-mid":"rgba(32,92,40,.62)","--glass-bot":"rgba(13,46,19,.80)",
+      "--glass-sheen":"rgba(205,255,180,.24)","--glass-border":"rgba(172,232,142,.55)","--glass-glow":"rgba(126,222,112,.34)",
+      "--glass-line":"rgba(205,245,180,.24)","--sheet-accent":"#bdea96","--sheet-accent2":"#63ac4c",
+      "--sheet-title":"#f2fbe9","--sheet-ink":"#f4fbef","--sheet-dim":"rgba(226,246,210,.74)",
+      "--pill-bg":"rgba(244,251,239,.92)","--pill-ink":"#174a21","--pill-icon":"#2e7d32",
+      "--cart-bg":"linear-gradient(160deg,rgba(24,74,33,.90),rgba(11,42,17,.94))"} },
+  asem: { body:"#9a5518", ring:"#fff1dd", shadow:"rgba(43,18,0,.55)",
+    pageBg:"radial-gradient(125% 95% at 50% 40%,#cf8438 0%,#9a5518 48%,#5f3007 100%)",
+    header:{"--hdr-ink":"#fff4e2","--hdr-btn-bg":"#fff4e2","--hdr-btn-fg":"#5f3007"},
+    poster:{"--ctl-bg":"#fff4e2","--ctl-fg":"#7a3f0c","--ctl-soft":"rgba(255,244,226,.2)","--ctl-ink":"#fff4e2",
+      "--glass-top":"rgba(172,104,34,.56)","--glass-mid":"rgba(112,60,15,.66)","--glass-bot":"rgba(56,29,4,.82)",
+      "--glass-sheen":"rgba(255,214,150,.28)","--glass-border":"rgba(242,182,104,.58)","--glass-glow":"rgba(242,164,72,.38)",
+      "--glass-line":"rgba(255,222,176,.24)","--sheet-accent":"#f8c57e","--sheet-accent2":"#d98a34",
+      "--sheet-title":"#fff1dd","--sheet-ink":"#fff6e8","--sheet-dim":"rgba(255,236,210,.74)",
+      "--pill-bg":"rgba(255,244,226,.92)","--pill-ink":"#5f3007","--pill-icon":"#a86414",
+      "--cart-bg":"linear-gradient(160deg,rgba(96,52,12,.90),rgba(52,27,4,.94))"} }
+};
+var FRUIT_HUES = { mangga:32, apel:4, jeruk:28, pisang:48, anggur:275, stroberi:345,
+  nanas:52, pepaya:24, semangka:350, melon:95, pir:75, kiwi:95, lemon:52,
+  jambu:340, salak:24, rambutan:0, kelengkeng:30, nangka:45, sirsak:110,
+  belimbing:50, "buah-naga":325, leci:345, markisa:280, kesemek:22, plum:290,
+  ceri:348, persik:18, kiwi2:95, manggis2:285, kelapa:35, jagung:48, ubi:275 };
+var DYNAMIC_PALETTES = {};
+function hueFromHex(hex){
+  var m = /^#?([0-9a-f]{6})$/i.exec(String(hex || "").trim());
+  if (!m) return null;
+  var n = parseInt(m[1], 16), r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+  var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  if (!d) return 0;
+  var h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return Math.round(h * 60 + (h < 0 ? 360 : 0));
+}
+function makePalette(hue){
+  function c(l, a){ return a == null ? "hsl(" + hue + ",68%," + l + "%)"
+    : "hsla(" + hue + ",68%," + l + "%," + a + ")"; }
+  return { body:c(34), ring:"hsl(" + hue + ",100%,92%)", shadow:"hsla(" + hue + ",70%,10%,.55)",
+    pageBg:"radial-gradient(125% 95% at 50% 40%," + c(52) + " 0%," + c(36) + " 48%," + c(20) + " 100%)",
+    header:{"--hdr-ink":"hsl(" + hue + ",100%,95%)","--hdr-btn-bg":"hsl(" + hue + ",100%,95%)",
+      "--hdr-btn-fg":"hsl(" + hue + ",70%,24%)"},
+    poster:{"--ctl-bg":"hsl(" + hue + ",100%,95%)","--ctl-fg":"hsl(" + hue + ",70%,26%)",
+      "--ctl-soft":"hsla(" + hue + ",100%,95%,.18)","--ctl-ink":"hsl(" + hue + ",100%,95%)",
+      "--glass-top":"hsla(" + hue + ",55%,42%,.52)","--glass-mid":"hsla(" + hue + ",60%,26%,.62)",
+      "--glass-bot":"hsla(" + hue + ",65%,12%,.80)","--glass-sheen":"hsla(" + hue + ",100%,82%,.26)",
+      "--glass-border":"hsla(" + hue + ",85%,78%,.55)","--glass-glow":"hsla(" + hue + ",90%,65%,.36)",
+      "--glass-line":"hsla(" + hue + ",100%,88%,.24)","--sheet-accent":"hsl(" + hue + ",90%,78%)",
+      "--sheet-accent2":"hsl(" + hue + ",65%,48%)","--sheet-title":"hsl(" + hue + ",100%,96%)",
+      "--sheet-ink":"hsl(" + hue + ",100%,97%)","--sheet-dim":"hsla(" + hue + ",100%,92%,.74)",
+      "--pill-bg":"hsla(" + hue + ",100%,96%,.92)","--pill-ink":"hsl(" + hue + ",70%,22%)",
+      "--pill-icon":"hsl(" + hue + ",60%,36%)",
+      "--cart-bg":"linear-gradient(160deg,hsla(" + hue + ",62%,24%,.90),hsla(" + hue + ",68%,12%,.94))"} };
+}
+function paletteFor(key){
+  if (KNOWN_PALETTES[key]) return KNOWN_PALETTES[key];
+  if (DYNAMIC_PALETTES[key]) return DYNAMIC_PALETTES[key];
+  var cat = (typeof CATALOG !== "undefined" && CATALOG) ? CATALOG[key] : null;
+  var hue = cat ? hueFromHex(cat.color) : null;
+  if (hue == null) hue = FRUIT_HUES[key];
+  if (hue == null){
+    var hash = 0;
+    for (var i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) % 360;
+    hue = hash;
+  }
+  DYNAMIC_PALETTES[key] = makePalette(hue);
+  return DYNAMIC_PALETTES[key];
+}
+function applyThemeVars(key){
+  var pal = paletteFor(key);
+  Object.keys(pal.poster).forEach(function(k){ posterEl.style.setProperty(k, pal.poster[k]); });
+  Object.keys(pal.header).forEach(function(k){ headerEl.style.setProperty(k, pal.header[k]); });
+  document.body.style.background = pal.body;
+}
 
 /* Gambar buah ditulis SEKALI saja di HTML (img utama tiap halaman).
    Clone loop dan thumbnail panel harga menyalin src-nya dari sini, jadi
@@ -1284,17 +1618,24 @@ function renderPager(animate){
   updatePagerUI();
 }
 function updatePagerUI(){
+  var fruit = FRUIT_THEMES[pageIndex];
   posterEl.setAttribute("data-active", String(pageIndex));
-  headerEl.setAttribute("data-theme", FRUIT_THEMES[pageIndex]);
+  posterEl.classList.toggle("names-many", FRUIT_THEMES.length > 4);
+  headerEl.setAttribute("data-theme", fruit);
+  applyThemeVars(fruit);
   nameBtns.forEach(function(b, i){
     b.classList.toggle("active", i === pageIndex);
     if (i === pageIndex) b.setAttribute("aria-current", "true");
     else b.removeAttribute("aria-current");
   });
+  posterEl.setAttribute("aria-label", "Halaman buah: " + FRUIT_THEMES.map(function(k){
+    return (typeof CATALOG !== "undefined" && CATALOG && CATALOG[k]) ? CATALOG[k].name : k;
+  }).join(", "));
   /* pesan WhatsApp mengikuti halaman buah yang aktif (+ alamat tersimpan) */
-  var fruit = FRUIT_THEMES[pageIndex];
   refreshWaLinks();
-  waBtn.setAttribute("aria-label", "Pesan " + fruit + " via WhatsApp");
+  var fruitName = (typeof CATALOG !== "undefined" && CATALOG && CATALOG[fruit])
+    ? CATALOG[fruit].name : fruit;
+  waBtn.setAttribute("aria-label", "Pesan " + fruitName.toLowerCase() + " via WhatsApp");
   updateSheet();
   updateVarietas();
 }
@@ -1387,7 +1728,7 @@ function finishFadeCommit(){
   t.fromPage.classList.remove("is-live");
   t.toPage.classList.remove("is-live");
   /* clone ujung diganti halaman aslinya agar loop mulus */
-  trackPos = t.toPos === 0 ? 4 : (t.toPos === 5 ? 1 : t.toPos);
+  trackPos = t.toPos === 0 ? FRUIT_THEMES.length : (t.toPos === FRUIT_THEMES.length + 1 ? 1 : t.toPos);
   trackEl.children[trackPos].classList.add("is-live");
   pageIndex = trackPos - 1;
   setTrack(-trackPos * pageWidth(), false);
@@ -1415,7 +1756,8 @@ function commitFade(targetIndex, duration){
 }
 function goTo(index){
   if (animating || fadeTrans) return;
-  var target = ((index % 4) + 4) % 4;
+  var n = FRUIT_THEMES.length;
+  var target = ((index % n) + n) % n;
   var toPos = target + 1;
   if (toPos === trackPos) return;
   setupFade(toPos, toPos > trackPos ? 1 : -1);
@@ -1423,7 +1765,8 @@ function goTo(index){
 }
 function stepPager(dir){
   if (animating || fadeTrans) return;
-  var target = ((pageIndex + dir) % 4 + 4) % 4;
+  var n = FRUIT_THEMES.length;
+  var target = ((pageIndex + dir) % n + n) % n;
   setupFade(trackPos + dir, dir);
   commitFade(target, 920);
 }
@@ -1433,6 +1776,12 @@ nameBtns.forEach(function(b){
   b.addEventListener("click", function(){ goTo(parseInt(b.getAttribute("data-goto"), 10)); });
 });
 window.addEventListener("keydown", function(e){
+  if (photoOpen){
+    if (e.key === "Escape") closePhoto();
+    else if (e.key === "ArrowRight"){ e.preventDefault(); stepPhoto(1); }
+    else if (e.key === "ArrowLeft"){ e.preventDefault(); stepPhoto(-1); }
+    return;
+  }
   if (locOpen){
     /* jendela alamat terbuka: panah untuk mengetik, Escape menutup jendela */
     if (e.key === "Escape") closeLoc();
@@ -1475,11 +1824,11 @@ function resetTilt(){ tiltTarget.x = 0; tiltTarget.y = 0; kickPoster(); }
    tidak menggerakkan halaman ke mana pun. */
 var drag = null;
 posterEl.addEventListener("pointerdown", function(e){
-  if (e.target.closest("button, a, .sheet, .cart-bar, .loc-overlay")) return;
+  if (e.target.closest("button, a, .sheet, .cart-bar, .loc-overlay, .photo-overlay")) return;
   drag = {id:e.pointerId, x0:e.clientX, y0:e.clientY, dx:0, dy:0, t0:Date.now(), horizontal:false};
 });
 posterEl.addEventListener("pointermove", function(e){
-  if (e.target.closest && e.target.closest(".sheet, .loc-overlay")) return;
+  if (e.target.closest && e.target.closest(".sheet, .loc-overlay, .photo-overlay")) return;
   var r = posterEl.getBoundingClientRect();
   if (drag && e.pointerId === drag.id){
     drag.dx = e.clientX - drag.x0;
@@ -1527,7 +1876,8 @@ function endDrag(e){
     : ((dx < -60 || (flick && dx < 0)) ? -1 : 0);
   if (commitDir !== 0 && fadeTrans && fadeTrans.dir === commitDir){
     /* lepas jari: fade menyelesaikan sendiri sampai buah baru tampil penuh */
-    var target = ((pageIndex + commitDir) % 4 + 4) % 4;
+    var n = FRUIT_THEMES.length;
+    var target = ((pageIndex + commitDir) % n + n) % n;
     commitFade(target, Math.round(300 + (1 - fadeTrans.p) * 620));
   } else if (fadeTrans){
     /* geseran kurang jauh: pudar mundur halus, tetap di buah yang sama */
@@ -1564,6 +1914,8 @@ var sheetCocok = document.getElementById("sheetCocok");
 var sheetNoteInner = document.getElementById("sheetNoteInner");
 var sheetNoteTitle = document.getElementById("sheetNoteTitle");
 var sheetNoteText = document.getElementById("sheetNoteText");
+var sheetHint = document.getElementById("sheetHint");
+var sheetNote = document.getElementById("sheetNote");
 /* keterangan tiap nutrisi, bahasa awam */
 var NUTRIENT_INFO = {
   "Vitamin C": "Vitamin untuk daya tahan tubuh. Bantu badan melawan flu, kulit lebih sehat, dan penyerapan zat besi dari makanan.",
@@ -1606,27 +1958,52 @@ function setNote(name, animate){
     sheetNoteInner.classList.add("swap");
   }
 }
+/* Info manfaat: 4 jenis bawaan memakai data di atas; jenis baru dari
+   dashboard memakai benefits/nutrients/cocok dari Supabase bila diisi,
+   kalau tidak panel generik aman tanpa klaim kesehatan karangan dan
+   chip vitamin disembunyikan. */
+function fruitInfoFor(key){
+  var base = FRUIT_INFO[key] || null;
+  var cat = (typeof CATALOG !== "undefined" && CATALOG) ? CATALOG[key] : null;
+  var chips = (cat && cat.nutrients && cat.nutrients.length)
+    ? cat.nutrients.filter(function(c){ return !!NUTRIENT_INFO[c]; })
+    : (base ? base.chips : []);
+  return {
+    name: cat ? cat.name : (base ? base.name : key),
+    benefits: (cat && cat.benefits && cat.benefits.length) ? cat.benefits
+      : (base ? base.benefits : [
+          "Buah segar pilihan Buah Probolinggo",
+          "Stok dan harga mengikuti musim",
+          "Tap Lihat Harga & Pesan untuk pilih macamnya"]),
+    chips: chips,
+    cocok: (cat && cat.cocok) || (base ? base.cocok : "dinikmati segar bersama keluarga")
+  };
+}
 function updateSheet(){
   var key = FRUIT_THEMES[pageIndex];
   if (key === sheetFruit) return;
   var first = sheetFruit === null;
   sheetFruit = key;
-  var info = FRUIT_INFO[key];
+  var info = fruitInfoFor(key);
   sheetTitle.textContent = "Manfaat " + info.name;
   sheetEl.setAttribute("aria-label", "Manfaat dan vitamin " + info.name.toLowerCase());
   sheetBenefits.innerHTML = info.benefits.map(function(b){
-    return '<li><span class="sheet-check">' + CHECK_SVG + '</span><span>' + b + '</span></li>';
+    return '<li><span class="sheet-check">' + CHECK_SVG + '</span><span>' + escapeHtml(b) + '</span></li>';
   }).join("");
+  var hasChips = info.chips.length > 0;
+  sheetHint.hidden = !hasChips;
+  sheetChips.hidden = !hasChips;
+  sheetNote.hidden = !hasChips;
   sheetChips.classList.toggle("many", info.chips.length > 4);
   sheetChips.innerHTML = info.chips.map(function(c, i){
     return '<li><button type="button" class="sheet-chip-btn' + (i === 0 ? " active" : "")
-      + '" data-nutrient="' + c + '" aria-pressed="' + (i === 0 ? "true" : "false")
-      + '" aria-label="Penjelasan ' + c + '">' + chipIcon(c) + "<span>" + c + "</span></button></li>";
+      + '" data-nutrient="' + escapeHtml(c) + '" aria-pressed="' + (i === 0 ? "true" : "false")
+      + '" aria-label="Penjelasan ' + escapeHtml(c) + '">' + chipIcon(c) + "<span>" + escapeHtml(c) + "</span></button></li>";
   }).join("");
   /* chip pertama aktif secara default, keterangannya langsung tampil */
-  setNote(info.chips[0], false);
+  if (hasChips) setNote(info.chips[0], false);
   sheetCocok.innerHTML = '<span class="bolt">' + BOLT_SVG + '</span><span>Cocok untuk: <span class="kw">'
-    + info.cocok + "</span></span>";
+    + escapeHtml(info.cocok) + "</span></span>";
   if (openPanel === "manfaat" && !first){
     sheetBody.classList.remove("swap");
     void sheetBody.offsetWidth;
@@ -1689,6 +2066,12 @@ function closePanels(){
   setPanel(null);
 }
 window.addEventListener("popstate", function(e){
+  if (photoOpen && !(e.state && e.state.lapakPhoto)){
+    /* tombol Kembali saat foto besar terbuka: tutup fotonya saja */
+    closePhoto(true);
+    panelHistoryPushed = !!(e.state && e.state.lapakPanel);
+    return;
+  }
   if (locOpen && !(e.state && e.state.lapakLoc)){
     /* tombol Kembali saat jendela alamat terbuka: tutup jendelanya saja,
        panel di bawahnya (kalau ada) tetap terbuka seperti semula */
@@ -1702,13 +2085,23 @@ window.addEventListener("popstate", function(e){
        keburu dibuka lagi sebelum popstate ini tiba, samakan penanda
        entri saat ini dengan panel yang sedang terbuka. */
     ignoreNextPopstate = false;
-    if (openPanel){
+    if (photoOpen){
+      photoHistoryPushed = true;
+      try { history.replaceState({ lapakPhoto: true }, ""); } catch (err) {}
+    } else if (locOpen){
+      locHistoryPushed = true;
+      try { history.replaceState({ lapakLoc: true }, ""); } catch (err) {}
+    } else if (openPanel){
       panelHistoryPushed = true;
       try { history.replaceState({ lapakPanel: openPanel }, ""); } catch (err) {}
     }
     return;
   }
   var state = e.state;
+  if (state && state.lapakPhoto && lastPhotoItemId){
+    openPhoto(lastPhotoItemId, null, true);
+    return;
+  }
   if (state && (state.lapakPanel === "manfaat" || state.lapakPanel === "varietas")){
     /* forward (atau back) masuk lagi ke entri panel: buka panelnya tanpa push baru */
     if (state.lapakPanel === "manfaat") updateSheet(); else updateVarietas();
@@ -1803,7 +2196,12 @@ var ITEM_INDEX = {};
 FRUIT_THEMES.forEach(function(key){
   CATALOG[key].img = FRUIT_SRC[key];
   CATALOG[key].items.forEach(function(item){
-    ITEM_INDEX[item.id] = { fruitKey:key, fruitName:CATALOG[key].name, item:item };
+    /* tiap macam buah punya galeri foto sendiri; katalog bawaan
+       memakai foto buah halamannya, data Supabase membawa foto
+       unggahan penjual dari dashboard */
+    item.images = [CATALOG[key].img];
+    item.customImages = false;
+    ITEM_INDEX[item.id] = { fruitKey:key, item:item };
   });
 });
 var cart = {}; /* id varietas -> jumlah kg; bertahan saat pindah halaman/panel */
@@ -1812,6 +2210,13 @@ var varietasTitle = document.getElementById("varietasTitle");
 var varList = document.getElementById("varList");
 var varietasFruit = null;
 function rupiah(n){ return "Rp" + n.toLocaleString("id-ID"); }
+/* nama dari dashboard/Supabase adalah teks bebas penjual: selalu loloskan
+   sebelum masuk HTML supaya tidak merusak tampilan */
+function escapeHtml(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
 function qtyOf(id){ return cart[id] || 0; }
 
 function updateVarietas(){
@@ -1826,23 +2231,29 @@ function updateVarietas(){
     var qty = qtyOf(item.id);
     var habis = item.stock <= 0;
     var meta = "";
-    if (item.old) meta += '<span class="var-old">' + rupiah(item.old) + '</span>'
+    if (item.old && item.disc > 0) meta += '<span class="var-old">' + rupiah(item.old) + '</span>'
       + '<span class="var-disc">-' + item.disc + '%</span>';
     meta += habis
       ? '<span class="var-habis">Habis</span>'
       : '<span class="var-stock">Stok ' + item.stock + ' kg</span>';
-    return '<li class="var-row' + (habis ? " habiss" : "") + '" data-id="' + item.id + '">'
-      + '<span class="var-thumb" aria-hidden="true"><img src="' + cat.img + '" alt="" draggable="false" /></span>'
+    var thumb = (item.images && item.images[0]) || cat.img;
+    var fullName = escapeHtml(item.fullName || (cat.name + " " + item.name));
+    return '<li class="var-row' + (habis ? " habiss" : "") + '" data-id="' + escapeHtml(item.id) + '">'
+      + '<button type="button" class="var-thumb var-thumb-btn' + (item.customImages ? " var-thumb-photo" : "") + '" data-photo-open aria-label="Lihat foto besar ' + fullName + '">'
+      +   '<img src="' + escapeHtml(thumb) + '" alt="" draggable="false" loading="lazy" decoding="async" />'
+      +   '<span class="var-zoom-badge" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 8v5M8 10.5h5"/></svg></span>'
+      + '</button>'
       + '<div class="var-info">'
-      +   '<p class="var-name">' + item.name + '</p>'
+      +   '<p class="var-name"><button type="button" class="var-name-btn" data-photo-open aria-label="Lihat foto besar ' + fullName + '"><span>' + escapeHtml(item.name) + '</span>'
+      +     '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button></p>'
       +   '<p class="var-price-row"><span class="var-price">' + rupiah(item.price) + '<small>/kg</small></span></p>'
       +   '<p class="var-meta">' + meta + '</p>'
       + '</div>'
-      + '<div class="stepper" role="group" aria-label="Jumlah ' + cat.name + ' ' + item.name + ' dalam kilogram">'
-      +   '<button type="button" class="step-btn step-minus" data-act="minus" aria-label="Kurangi ' + item.name + '"'
+      + '<div class="stepper" role="group" aria-label="Jumlah ' + fullName + ' dalam kilogram">'
+      +   '<button type="button" class="step-btn step-minus" data-act="minus" aria-label="Kurangi ' + escapeHtml(item.name) + '"'
       +     (qty <= 0 ? " disabled" : "") + '>&minus;</button>'
       +   '<span class="step-qty" aria-live="polite">' + qty + '<small> kg</small></span>'
-      +   '<button type="button" class="step-btn step-plus" data-act="plus" aria-label="Tambah ' + item.name + '"'
+      +   '<button type="button" class="step-btn step-plus" data-act="plus" aria-label="Tambah ' + escapeHtml(item.name) + '"'
       +     (qty >= item.stock ? " disabled" : "") + '>+</button>'
       + '</div></li>';
   }).join("");
@@ -1868,7 +2279,7 @@ function cartTotals(){
       if (qty > 0){
         kg += qty;
         total += qty * item.price;
-        lines.push("\u2022 " + CATALOG[key].name + " " + item.name + " " + qty + " kg \u2014 " + rupiah(qty * item.price));
+        lines.push("\u2022 " + (item.fullName || (CATALOG[key].name + " " + item.name)) + " " + qty + " kg \u2014 " + rupiah(qty * item.price));
       }
     });
   });
@@ -1893,6 +2304,13 @@ function updateCart(pop){
 
 /* stepper: jumlah tidak kurang dari 0, tidak melebihi stok */
 varList.addEventListener("click", function(e){
+  /* klik nama macam buah atau foto kecilnya: foto tampil besar */
+  var photoBtn = e.target.closest("[data-photo-open]");
+  if (photoBtn){
+    var photoRow = photoBtn.closest(".var-row");
+    if (photoRow) openPhoto(photoRow.getAttribute("data-id"), photoBtn);
+    return;
+  }
   var btn = e.target.closest(".step-btn");
   if (!btn || btn.disabled) return;
   var row = btn.closest(".var-row");
@@ -1978,7 +2396,8 @@ function buildWaMessage(order, loc){
       + (t.kg >= 5 ? "\n(gratis ongkir Probolinggo Kota)" : "");
   } else {
     var fruit = (order && order.fruit) || FRUIT_THEMES[pageIndex];
-    msg = "Assalamualaikum, saya mau pesan " + fruit + ".";
+    var fruitName = (CATALOG[fruit] && CATALOG[fruit].name) || fruit;
+    msg = "Assalamualaikum, saya mau pesan " + fruitName.toLowerCase() + ".";
   }
   return msg + addressBlock(loc) + "\n\nTerima kasih.";
 }
@@ -2233,9 +2652,453 @@ locOverlay.addEventListener("click", function(e){
   if (e.target === locOverlay) closeLoc();
 });
 
+/* ---------- foto besar untuk pembeli ----------
+   Klik nama macam buah / foto kecil di panel Lihat Harga & Pesan:
+   foto tampil besar dan jelas, bisa lebih dari satu foto per macam
+   (geser, panah, thumbnail), lengkap harga/stok dan tambah
+   keranjang. Tombol Kembali HP menutup foto besar dulu. */
+var photoOverlay = document.getElementById("photoOverlay");
+var photoStage = document.getElementById("photoStage");
+var photoImg = document.getElementById("photoImg");
+var photoCount = document.getElementById("photoCount");
+var photoPrev = document.getElementById("photoPrev");
+var photoNext = document.getElementById("photoNext");
+var photoThumbs = document.getElementById("photoThumbs");
+var photoName = document.getElementById("photoName");
+var photoMeta = document.getElementById("photoMeta");
+var photoAddBtn = document.getElementById("photoAdd");
+var photoOpen = false;
+var photoHistoryPushed = false;
+var photoReturnFocus = null;
+var currentPhotoId = null;
+var lastPhotoItemId = null;
+var photoIndex = 0;
+
+function clampCartToStock(){
+  FRUIT_THEMES.forEach(function(key){
+    CATALOG[key].items.forEach(function(item){
+      if (qtyOf(item.id) > item.stock) cart[item.id] = Math.max(0, item.stock);
+    });
+  });
+}
+function refreshCatalogUI(){
+  clampCartToStock();
+  varietasFruit = null;
+  updateVarietas();
+  updateCart(false);
+}
+function recomputeDiscount(item){
+  if (item.old && item.price > 0 && item.old > item.price){
+    item.disc = Math.round((1 - item.price / item.old) * 100);
+    if (item.disc < 1) item.disc = null;
+  } else {
+    item.disc = null;
+  }
+}
+
+/* ---------- foto besar untuk pembeli ---------- */
+function currentPhotoEntry(){
+  return currentPhotoId ? ITEM_INDEX[currentPhotoId] : null;
+}
+function renderPhoto(animate){
+  var entry = currentPhotoEntry();
+  if (!entry) return;
+  var item = entry.item;
+  var cat = CATALOG[entry.fruitKey];
+  var images = (item.images && item.images.length) ? item.images : [cat.img];
+  photoIndex = Math.max(0, Math.min(images.length - 1, photoIndex));
+  photoImg.src = images[photoIndex];
+  photoImg.alt = "Foto besar " + (item.fullName || (cat.name + " " + item.name))
+    + (images.length > 1 ? ", foto " + (photoIndex + 1) + " dari " + images.length : "");
+  if (animate){
+    photoImg.classList.remove("swap");
+    void photoImg.offsetWidth;
+    photoImg.classList.add("swap");
+  }
+  photoCount.textContent = (photoIndex + 1) + " / " + images.length;
+  photoPrev.style.display = images.length > 1 ? "" : "none";
+  photoNext.style.display = images.length > 1 ? "" : "none";
+  photoThumbs.innerHTML = images.length > 1 ? images.map(function(src, i){
+    return '<button type="button" class="photo-thumb' + (i === photoIndex ? " active" : "")
+      + '" data-photo-thumb="' + i + '" aria-label="Lihat foto ' + (i + 1) + ' ' + escapeHtml(item.name) + '"'
+      + (i === photoIndex ? ' aria-current="true"' : "") + '>'
+      + '<img src="' + escapeHtml(src) + '" alt="" draggable="false" /></button>';
+  }).join("") : "";
+  photoName.textContent = item.fullName || (cat.name + " " + item.name);
+  var meta = '<span class="photo-price">' + rupiah(item.price) + '<small>/kg</small></span>';
+  if (item.old && item.disc > 0)
+    meta += '<span class="var-old">' + rupiah(item.old) + '</span>'
+      + '<span class="var-disc">-' + item.disc + '%</span>';
+  meta += item.stock <= 0
+    ? '<span class="var-habis">Habis</span>'
+    : '<span>Stok ' + item.stock + ' kg</span>';
+  if (images.length > 1) meta += '<span>Geser foto untuk lihat lainnya</span>';
+  photoMeta.innerHTML = meta;
+  var qty = qtyOf(item.id);
+  if (item.stock <= 0){
+    photoAddBtn.disabled = true;
+    photoAddBtn.textContent = "Stok habis";
+  } else if (qty >= item.stock){
+    photoAddBtn.disabled = true;
+    photoAddBtn.textContent = "Sudah maksimal di keranjang (" + qty + " kg)";
+  } else {
+    photoAddBtn.disabled = false;
+    photoAddBtn.textContent = qty > 0
+      ? "Di keranjang " + qty + " kg \u00b7 Tambah 1 kg"
+      : "Tambah 1 kg ke keranjang";
+  }
+  /* siapkan foto sebelahnya supaya geseran terasa langsung */
+  if (images.length > 1){
+    [photoIndex + 1, photoIndex - 1].forEach(function(i){
+      var pre = new Image();
+      pre.src = images[(i + images.length) % images.length];
+    });
+  }
+}
+function openPhoto(itemId, trigger, fromHistory){
+  if (!ITEM_INDEX[itemId]) return;
+  if (currentPhotoId !== itemId) photoIndex = 0;
+  currentPhotoId = itemId;
+  lastPhotoItemId = itemId;
+  if (trigger) photoReturnFocus = trigger;
+  if (!photoOpen){
+    photoOpen = true;
+    photoOverlay.classList.add("open");
+    photoOverlay.setAttribute("aria-hidden", "false");
+    if (fromHistory){
+      photoHistoryPushed = true;
+    } else if (!photoHistoryPushed){
+      try {
+        history.pushState({ lapakPhoto: true }, "");
+        photoHistoryPushed = true;
+      } catch (err) { photoHistoryPushed = false; }
+    }
+  }
+  renderPhoto(true);
+  document.getElementById("photoClose").focus();
+}
+function closePhoto(fromHistory){
+  if (!photoOpen) return;
+  photoOpen = false;
+  photoOverlay.classList.remove("open");
+  photoOverlay.setAttribute("aria-hidden", "true");
+  if (fromHistory){
+    photoHistoryPushed = false;
+  } else if (photoHistoryPushed){
+    photoHistoryPushed = false;
+    ignoreNextPopstate = true;
+    try { history.back(); } catch (err) { ignoreNextPopstate = false; }
+  }
+  if (photoReturnFocus && document.contains(photoReturnFocus)) photoReturnFocus.focus();
+  photoReturnFocus = null;
+}
+function stepPhoto(dir){
+  var entry = currentPhotoEntry();
+  if (!entry) return;
+  var count = (entry.item.images || []).length;
+  if (count <= 1) return;
+  photoIndex = ((photoIndex + dir) % count + count) % count;
+  renderPhoto(true);
+}
+photoPrev.addEventListener("click", function(){ stepPhoto(-1); });
+photoNext.addEventListener("click", function(){ stepPhoto(1); });
+document.getElementById("photoClose").addEventListener("click", function(){ closePhoto(); });
+document.getElementById("photoDone").addEventListener("click", function(){ closePhoto(); });
+photoOverlay.addEventListener("click", function(e){
+  if (e.target === photoOverlay) closePhoto();
+});
+photoThumbs.addEventListener("click", function(e){
+  var btn = e.target.closest("[data-photo-thumb]");
+  if (!btn) return;
+  photoIndex = parseInt(btn.getAttribute("data-photo-thumb"), 10) || 0;
+  renderPhoto(true);
+});
+photoAddBtn.addEventListener("click", function(){
+  var entry = currentPhotoEntry();
+  if (!entry) return;
+  var item = entry.item;
+  var qty = qtyOf(item.id);
+  if (qty >= item.stock) return;
+  cart[item.id] = qty + 1;
+  updateCart(true);
+  varietasFruit = null;
+  updateVarietas();
+  renderPhoto(false);
+});
+/* geser foto besar ke kiri/kanan untuk foto berikutnya/sebelumnya */
+var photoSwipe = null;
+photoStage.addEventListener("pointerdown", function(e){
+  if (e.target.closest("button")) return;
+  photoSwipe = { id:e.pointerId, x0:e.clientX, y0:e.clientY };
+});
+photoStage.addEventListener("pointerup", function(e){
+  if (!photoSwipe || e.pointerId !== photoSwipe.id) return;
+  var dx = e.clientX - photoSwipe.x0;
+  var dy = e.clientY - photoSwipe.y0;
+  photoSwipe = null;
+  if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2)
+    stepPhoto(dx < 0 ? 1 : -1);
+});
+photoStage.addEventListener("pointercancel", function(){ photoSwipe = null; });
+
+/* ---------- katalog dinamis dari Supabase (dashboard penjual) ----------
+   Bila window.BUAH_SUPABASE terisi, katalog dibaca dari REST
+   Supabase (products + product_photos, anon key publik, RLS
+   read-only) lalu halaman buah, cincin teks, tema warna, daftar
+   harga, foto besar, keranjang, dan isi WhatsApp dibangun dari
+   data itu — termasuk jenis buah baru di luar 4 jenis bawaan.
+   Konfigurasi kosong / jaringan gagal / timeout / data tidak
+   valid: katalog bawaan 11 produk tetap dipakai. */
+function slugifyFruit(text){
+  return String(text || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "buah";
+}
+var FRUIT_SLUG_ALIASES = { asam:"asem", "buah-asem":"asem", duren:"durian",
+  avocado:"alpukat", mangosteen:"manggis", "buah-manggis":"manggis" };
+function toFruitNumber(v){
+  if (v == null || v === "") return null;
+  var n = Number(String(v).replace(/[^\d.-]/g, ""));
+  return isFinite(n) ? n : null;
+}
+function validPhotoUrl(u){
+  u = String(u || "").trim();
+  return /^(https?:\/\/|\/|\.\/|\.\.\/|assets\/)/i.test(u) ? u : "";
+}
+function toTextList(v){
+  if (Array.isArray(v)) return v.map(function(x){ return String(x).trim(); }).filter(Boolean);
+  if (typeof v === "string" && v.trim())
+    return v.split(/\r?\n|\|/).map(function(x){ return x.trim(); }).filter(Boolean);
+  return [];
+}
+function placeholderFruitImage(name, key, color){
+  var hue = hueFromHex(color);
+  var pal = hue == null ? paletteFor(key) : makePalette(hue);
+  var initial = escapeHtml(String(name || "B").trim().charAt(0).toUpperCase() || "B");
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">'
+    + '<circle cx="400" cy="440" r="250" fill="' + pal.body + '"/>'
+    + '<path d="M400 210c10-70 60-115 140-125-5 80-55 125-140 125Z" fill="#2e7d32"/>'
+    + '<path d="M400 230c0-45 8-80 28-112" fill="none" stroke="#5f3007" stroke-width="22" stroke-linecap="round"/>'
+    + '<text x="400" y="540" font-family="Arial,sans-serif" font-size="300" font-weight="700" '
+    + 'fill="rgba(255,255,255,.92)" text-anchor="middle">' + initial + '</text></svg>';
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+function ringTextFor(name){
+  var label = String(name || "Buah").toUpperCase();
+  var repeat = Math.max(4, Math.min(14, Math.round(84 / (label.length + 3))));
+  var out = "";
+  for (var i = 0; i < repeat; i++) out += label + " \u2022 ";
+  return out;
+}
+function buildPosterPage(key, isClone, isFirst){
+  var cat = CATALOG[key];
+  var pal = paletteFor(key);
+  var page = document.createElement("div");
+  page.className = "poster-page" + (KNOWN_PALETTES[key] ? " theme-" + key : "");
+  page.setAttribute("data-page", key);
+  if (isClone) page.setAttribute("aria-hidden", "true");
+  if (!KNOWN_PALETTES[key]){
+    page.style.background = pal.pageBg;
+    page.style.setProperty("--ring", pal.ring);
+    page.style.setProperty("--fruit-shadow", pal.shadow);
+  }
+  var ringId = "ringPath-" + key + (isClone ? "-clone" : "");
+  var imgClass = "poster-fruit"
+    + (["manggis","alpukat","asem"].indexOf(key) !== -1 ? " fruit-" + key : "")
+    + (cat.imgIsPhoto ? " is-photo" : "");
+  page.innerHTML =
+    (isClone ? "" : "<" + (isFirst ? "h1" : "h2") + ' class="sr-only"></' + (isFirst ? "h1" : "h2") + ">")
+    + '<div class="poster-stage"><div class="poster-orbit">'
+    + '<svg class="poster-ring" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false">'
+    + '<defs><path id="' + escapeHtml(ringId) + '" d="M 500,50 A 450,450 0 1,1 499.9,50" fill="none" /></defs>'
+    + '<text><textPath href="#' + escapeHtml(ringId) + '" textLength="2827" lengthAdjust="spacing"></textPath></text></svg>'
+    + '<div class="poster-enter"><div class="poster-tilt"><div class="poster-float">'
+    + '<img class="' + imgClass + '" src="' + escapeHtml(cat.img) + '" width="1200" height="1200" alt="'
+    + (isClone ? "" : escapeHtml("Foto " + cat.name)) + '" draggable="false" decoding="async" />'
+    + '</div></div><div class="poster-shadow" aria-hidden="true"></div></div>'
+    + '</div></div>';
+  var heading = page.querySelector("h1,h2");
+  if (heading) heading.textContent = cat.name;
+  page.querySelector(".poster-ring textPath").textContent = ringTextFor(cat.name);
+  return page;
+}
+function rebuildPager(keepKey){
+  var keepIndex = FRUIT_THEMES.indexOf(keepKey);
+  pageIndex = keepIndex >= 0 ? keepIndex : 0;
+  trackPos = pageIndex + 1;
+  trackEl.innerHTML = "";
+  var n = FRUIT_THEMES.length;
+  trackEl.appendChild(buildPosterPage(FRUIT_THEMES[n - 1], true, false));
+  FRUIT_THEMES.forEach(function(key, i){
+    var page = buildPosterPage(key, false, i === 0);
+    if (i === pageIndex) page.classList.add("is-live");
+    trackEl.appendChild(page);
+  });
+  trackEl.appendChild(buildPosterPage(FRUIT_THEMES[0], true, false));
+  var namesEl = document.getElementById("pagerNames");
+  namesEl.innerHTML = FRUIT_THEMES.map(function(key, i){
+    return '<button type="button" data-goto="' + i + '">' + escapeHtml(CATALOG[key].name) + "</button>";
+  }).join("");
+  nameBtns = Array.prototype.slice.call(namesEl.querySelectorAll("button"));
+  nameBtns.forEach(function(b){
+    b.addEventListener("click", function(){ goTo(parseInt(b.getAttribute("data-goto"), 10)); });
+  });
+  setTrack(-trackPos * pageWidth(), false);
+}
+function normalizeSupabaseData(products, photos){
+  if (!Array.isArray(products) || !products.length) return null;
+  var photosByProduct = {};
+  (Array.isArray(photos) ? photos : []).forEach(function(ph){
+    if (!ph || ph.product_id == null) return;
+    var url = validPhotoUrl(ph.image_url || ph.url || ph.photo_url);
+    if (!url) return;
+    var pid = String(ph.product_id);
+    (photosByProduct[pid] = photosByProduct[pid] || []).push({
+      url: url,
+      main: ph.is_main === true,
+      order: toFruitNumber(ph.sort_order) == null ? 9999 : toFruitNumber(ph.sort_order)
+    });
+  });
+  Object.keys(photosByProduct).forEach(function(pid){
+    photosByProduct[pid].sort(function(a, b){
+      return (b.main - a.main) || (a.order - b.order);
+    });
+    photosByProduct[pid] = photosByProduct[pid].map(function(x){ return x.url; });
+  });
+  var rows = products.filter(function(p){
+    return p && p.is_active !== false && p.active !== false
+      && String(p.name || "").trim() && toFruitNumber(p.price) != null && toFruitNumber(p.price) >= 0;
+  }).slice().sort(function(a, b){
+    var oa = toFruitNumber(a.sort_order), ob = toFruitNumber(b.sort_order);
+    return (oa == null ? 9999 : oa) - (ob == null ? 9999 : ob);
+  });
+  if (!rows.length) return null;
+  var themes = [], catalog = {}, itemIndex = {}, usedIds = {};
+  rows.forEach(function(p, rowIndex){
+    var typeName = String(p.fruit_type || p.category || p.type || "Buah Lainnya").trim() || "Buah Lainnya";
+    var slug = slugifyFruit(p.fruit_slug || typeName);
+    slug = FRUIT_SLUG_ALIASES[slug] || slug;
+    if (!catalog[slug]){
+      catalog[slug] = { name: typeName, items: [], img: "", imgIsPhoto: false,
+        color: "", benefits: [], nutrients: [], cocok: "", _typeImage: "" };
+      themes.push(slug);
+    }
+    var cat = catalog[slug];
+    /* nama jenis yang rapi dari baris pertama jenis itu */
+    if (cat.items.length === 0 && typeName) cat.name = typeName;
+    var typeImage = validPhotoUrl(p.type_image_url || p.hero_image_url || p.category_image_url);
+    if (typeImage && !cat._typeImage) cat._typeImage = typeImage;
+    if (!cat.color && p.type_color) cat.color = String(p.type_color).trim();
+    if (!cat.color && p.theme_color) cat.color = String(p.theme_color).trim();
+    if (!cat.benefits.length) cat.benefits = toTextList(p.benefits);
+    if (!cat.nutrients.length) cat.nutrients = toTextList(p.nutrients || p.vitamins);
+    if (!cat.cocok && p.cocok) cat.cocok = String(p.cocok).trim();
+    var rawName = String(p.name).trim();
+    var variety = rawName;
+    [typeName, cat.name].forEach(function(prefix){
+      if (prefix && variety.toLowerCase().indexOf(prefix.toLowerCase() + " ") === 0)
+        variety = variety.slice(prefix.length + 1).trim();
+    });
+    if (!variety) variety = rawName;
+    var fullName = (variety === rawName && rawName.toLowerCase().indexOf(cat.name.toLowerCase() + " ") === 0)
+      ? rawName : cat.name + " " + variety;
+    var id = String(p.id != null && p.id !== "" ? p.id : slug + "-" + (rowIndex + 1));
+    if (usedIds[id]) id = id + "-" + (rowIndex + 1);
+    usedIds[id] = true;
+    var price = Math.round(toFruitNumber(p.price));
+    var old = toFruitNumber(p.compare_at_price != null ? p.compare_at_price
+      : p.old_price != null ? p.old_price : p.price_before_discount);
+    var stockRaw = toFruitNumber(p.stock_kg != null ? p.stock_kg
+      : p.stock != null ? p.stock : p.quantity);
+    var item = { id: id, name: variety, fullName: fullName, price: price,
+      old: (old != null && old > price) ? Math.round(old) : null, disc: null,
+      stock: Math.max(0, Math.floor(stockRaw == null ? 0 : stockRaw)),
+      images: [], customImages: false };
+    recomputeDiscount(item);
+    var imgs = photosByProduct[String(p.id)] || [];
+    if (imgs.length){ item.images = imgs.slice(0, 8); item.customImages = true; }
+    cat.items.push(item);
+    itemIndex[id] = { fruitKey: slug, item: item };
+  });
+  themes.forEach(function(slug){
+    var cat = catalog[slug];
+    var firstPhoto = "";
+    cat.items.forEach(function(item){ if (!firstPhoto && item.images.length) firstPhoto = item.images[0]; });
+    if (cat._typeImage){ cat.img = cat._typeImage; cat.imgIsPhoto = true; }
+    else if (FRUIT_SRC[slug]){ cat.img = FRUIT_SRC[slug]; cat.imgIsPhoto = false; }
+    else if (firstPhoto){ cat.img = firstPhoto; cat.imgIsPhoto = true; }
+    else { cat.img = placeholderFruitImage(cat.name, slug, cat.color); cat.imgIsPhoto = false; }
+    delete cat._typeImage;
+    /* produk tanpa foto memakai foto jenis buahnya */
+    cat.items.forEach(function(item){
+      if (!item.images.length){ item.images = [cat.img]; item.customImages = false; }
+    });
+  });
+  return { themes: themes, catalog: catalog, itemIndex: itemIndex };
+}
+function applySupabaseData(products, photos){
+  var data = normalizeSupabaseData(products, photos);
+  if (!data) return false;
+  var keepKey = FRUIT_THEMES[pageIndex];
+  if (fadeTrans) cancelFade();
+  animating = false;
+  FRUIT_THEMES = data.themes;
+  CATALOG = data.catalog;
+  ITEM_INDEX = data.itemIndex;
+  Object.keys(cart).forEach(function(id){ if (!ITEM_INDEX[id]) delete cart[id]; });
+  DYNAMIC_PALETTES = {};
+  rebuildPager(keepKey);
+  sheetFruit = null;
+  varietasFruit = null;
+  updatePagerUI();
+  refreshCatalogUI();
+  if (photoOpen){
+    if (currentPhotoId && ITEM_INDEX[currentPhotoId]) renderPhoto(false);
+    else closePhoto();
+  }
+  window.BUAH_KATALOG.sumber = "supabase";
+  return true;
+}
+function fetchSupabaseTable(cfg, table, limit, signal){
+  var url = cfg.url.replace(/\/+$/, "") + "/rest/v1/" + table + "?select=*&limit=" + limit;
+  return fetch(url, { signal: signal, headers: {
+      "apikey": cfg.anonKey,
+      "Authorization": "Bearer " + cfg.anonKey,
+      "Accept": "application/json"
+    } }).then(function(r){
+      if (!r.ok) throw new Error(table + " HTTP " + r.status);
+      return r.json();
+    });
+}
+function loadSupabaseCatalog(){
+  var cfg = window.BUAH_SUPABASE || {};
+  if (!cfg.url || !cfg.anonKey) return Promise.resolve(false);
+  var controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  var timer = controller ? setTimeout(function(){ controller.abort(); }, 6000) : null;
+  var signal = controller ? controller.signal : undefined;
+  return Promise.all([
+    fetchSupabaseTable(cfg, "products", 500, signal),
+    fetchSupabaseTable(cfg, "product_photos", 2000, signal)
+  ]).then(function(res){
+    if (timer) clearTimeout(timer);
+    return applySupabaseData(res[0], res[1]);
+  }).catch(function(err){
+    if (timer) clearTimeout(timer);
+    if (window.console && console.warn)
+      console.warn("Katalog Supabase gagal dimuat, memakai katalog bawaan.", err);
+    return false;
+  });
+}
+/* untuk pemeriksaan/penyambungan: sumber katalog + muat ulang manual */
+window.BUAH_KATALOG = {
+  sumber: "bawaan",
+  muatUlang: loadSupabaseCatalog,
+  terapkanDataSupabase: applySupabaseData
+};
+
 updateCart(false);
 
 renderPager(false);
+loadSupabaseCatalog();
 </script>
 </body>
 </html>
